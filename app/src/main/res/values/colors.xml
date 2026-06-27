@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#FBF6EF</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="ink">#3D3733</color>
+    <color name="ink_soft">#7A726B</color>
+    <color name="daughter">#FF8FA3</color>
+    <color name="daughter_bg">#FFE7EC</color>
+    <color name="daughter_dark">#E8617C</color>
+    <color name="son">#4FB6B0</color>
+    <color name="son_bg">#E1F4F2</color>
+    <color name="son_dark">#2F8E89</color>
+    <color name="sun">#FFC857</color>
+    <color name="sun_dark">#E8A93B</color>
+    <color name="line">#F0E8DD</color>
+</resources>

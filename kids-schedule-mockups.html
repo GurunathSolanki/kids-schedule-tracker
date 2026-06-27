@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kids Schedule Tracker — Mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --cream:#FBF6EF;
+    --paper:#FFFFFF;
+    --ink:#3D3733;
+    --ink-soft:#7A726B;
+    --daughter:#FF8FA3;
+    --daughter-bg:#FFE7EC;
+    --daughter-dark:#E8617C;
+    --son:#4FB6B0;
+    --son-bg:#E1F4F2;
+    --son-dark:#2F8E89;
+    --sun:#FFC857;
+    --sun-dark:#E8A93B;
+    --line:#F0E8DD;
+    --shadow: 0 8px 24px rgba(61,55,51,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#EDE3D3;
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    padding:40px 24px 80px;
+  }
+  h1.page-title{
+    text-align:center;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:28px;
+    margin-bottom:4px;
+    color:var(--ink);
+  }
+  p.page-sub{
+    text-align:center;
+    color:var(--ink-soft);
+    margin-bottom:48px;
+    font-size:15px;
+  }
+  .gallery{
+    display:flex;
+    flex-wrap:wrap;
+    gap:36px;
+    justify-content:center;
+    max-width:1500px;
+    margin:0 auto;
+  }
+  .screen-block{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .screen-label{
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--ink);
+    margin-bottom:14px;
+    background:var(--paper);
+    padding:6px 16px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+  }
+  .phone{
+    width:300px;
+    height:620px;
+    background:#1C1A18;
+    border-radius:42px;
+    padding:12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    position:relative;
+  }
+  .screen{
+    width:100%;
+    height:100%;
+    background:var(--cream);
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .notch{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:90px; height:18px;
+    background:#1C1A18;
+    border-radius:0 0 14px 14px;
+    z-index:10;
+  }
+  .status{
+    height:30px;
+    flex-shrink:0;
+  }
+
+  /* ---------- shared bits ---------- */
+  .topbar{
+    padding:14px 18px 10px;
+    flex-shrink:0;
+  }
+  .topbar h2{
+    font-family:'Quicksand',sans-serif;
+    font-size:20px;
+    font-weight:700;
+    margin:0 0 2px;
+  }
+  .topbar .sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .scroll{
+    flex:1;
+    overflow:hidden;
+    padding:0 16px 16px;
+  }
+  .chip-row{
+    display:flex;
+    gap:8px;
+    padding:4px 16px 12px;
+    flex-shrink:0;
+  }
+  .chip{
+    font-size:12px;
+    font-weight:700;
+    padding:6px 13px;
+    border-radius:20px;
+    font-family:'Nunito',sans-serif;
+    display:flex; align-items:center; gap:5px;
+  }
+  .chip.all{ background:var(--ink); color:#fff; }
+  .chip.daughter{ background:var(--daughter-bg); color:var(--daughter-dark); }
+  .chip.son{ background:var(--son-bg); color:var(--son-dark); }
+  .dot{ width:7px;height:7px;border-radius:50%;display:inline-block;}
+  .dot.d{background:var(--daughter);}
+  .dot.s{background:var(--son);}
+
+  .section-label{
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin:14px 0 8px 2px;
+  }
+  .card{
+    background:var(--paper);
+    border-radius:18px;
+    padding:13px 14px;
+    margin-bottom:10px;
+    box-shadow:var(--shadow);
+    display:flex;
+    gap:11px;
+    align-items:flex-start;
+    border-left:5px solid var(--daughter);
+  }
+  .card.son{ border-left-color:var(--son); }
+  .card .time-pill{
+    flex-shrink:0;
+    width:52px;
+    text-align:center;
+  }
+  .card .time-pill .t{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .card .time-pill .ampm{
+    font-size:10px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .card .body{ flex:1; min-width:0; }
+  .card .body .title{
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:2px;
+  }
+  .card .body .meta{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:9.5px;
+    font-weight:700;
+    padding:2px 7px;
+    border-radius:8px;
+    margin-top:5px;
+  }
+  .tag.daughter{ background:var(--daughter-bg); color:var(--daughter-dark); }
+  .tag.son{ background:var(--son-bg); color:var(--son-dark); }
+  .bell{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:3px;
+    margin-top:4px;
+  }
+
+  .fab{
+    position:absolute;
+    bottom:84px;
+    right:18px;
+    width:54px;height:54px;
+    border-radius:50%;
+    background:var(--sun);
+    box-shadow:0 8px 18px rgba(232,169,59,0.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    font-weight:700;
+    color:#fff;
+    z-index:5;
+  }
+  .navbar{
+    height:68px;
+    flex-shrink:0;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding-bottom:6px;
+  }
+  .nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    font-size:10px;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+  .nav-item.active{ color:var(--ink); }
+  .nav-icon{
+    width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+  }
+  .nav-item.active .nav-icon{
+    background:var(--sun);
+    border-radius:8px;
+    color:#fff;
+  }
+
+  /* ---------- avatars ---------- */
+  .avatar{
+    width:34px;height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+    font-weight:700;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .avatar.daughter{ background:var(--daughter); }
+  .avatar.son{ background:var(--son); }
+
+  /* ---------- Home screen specific ---------- */
+  .header-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .greeting{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:19px;
+  }
+  .header-row .icon-btn{
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+  }
+
+  /* ---------- Add Event screen ---------- */
+  .form-group{ margin-bottom:16px; }
+  .form-label{
+    font-size:12px;
+    font-weight:800;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:7px;
+    display:block;
+  }
+  .input{
+    background:var(--paper);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:13.5px;
+    box-shadow:var(--shadow);
+    color:var(--ink);
+  }
+  .input.placeholder{ color:#B8AFA6; }
+  .kid-select{
+    display:flex;
+    gap:10px;
+  }
+  .kid-option{
+    flex:1;
+    background:var(--paper);
+    border-radius:14px;
+    padding:10px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    border:2px solid transparent;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .kid-option.selected.daughter{ border-color:var(--daughter); background:var(--daughter-bg); }
+  .kid-option.selected.son{ border-color:var(--son); background:var(--son-bg); }
+  .kid-option .name{ font-size:12px; font-weight:700; }
+  .reminder-row{
+    background:var(--paper);
+    border-radius:14px;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+    box-shadow:var(--shadow);
+    font-size:12.5px;
+    font-weight:600;
+  }
+  .reminder-row .x{ color:#D88; font-weight:800; }
+  .add-reminder-btn{
+    border:2px dashed #D9CFC2;
+    border-radius:14px;
+    padding:10px;
+    text-align:center;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+  .save-btn{
+    background:var(--sun-dark);
+    color:#fff;
+    text-align:center;
+    padding:14px;
+    border-radius:16px;
+    font-weight:700;
+    font-size:14px;
+    box-shadow:0 8px 18px rgba(232,169,59,0.4);
+    margin-top:6px;
+  }
+  .category-row{ display:flex; gap:7px; flex-wrap:wrap; }
+  .category-pill{
+    font-size:11px;
+    font-weight:700;
+    padding:7px 12px;
+    border-radius:20px;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    color:var(--ink-soft);
+  }
+  .category-pill.active{
+    background:var(--ink);
+    color:#fff;
+  }
+
+  /* ---------- Calendar ---------- */
+  .cal-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .cal-nav .month{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:17px;
+  }
+  .cal-arrow{
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .cal-grid{
+    background:var(--paper);
+    border-radius:18px;
+    padding:12px 8px;
+    box-shadow:var(--shadow);
+  }
+  .cal-weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    margin-bottom:6px;
+  }
+  .cal-weekdays div{
+    text-align:center;
+    font-size:10px;
+    font-weight:800;
+    color:var(--ink-soft);
+  }
+  .cal-days{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    row-gap:6px;
+  }
+  .cal-day{
+    text-align:center;
+    font-size:12px;
+    font-weight:600;
+    color:var(--ink);
+    padding:5px 0 7px;
+    position:relative;
+    border-radius:10px;
+  }
+  .cal-day.muted{ color:#D9CFC2; }
+  .cal-day.today{ background:var(--sun); color:#fff; font-weight:800; }
+  .cal-day .dots{
+    display:flex;
+    justify-content:center;
+    gap:2px;
+    margin-top:3px;
+    height:5px;
+  }
+  .cal-day .dots span{ width:4px;height:4px;border-radius:50%; }
+  .day-detail-label{
+    font-size:13px;
+    font-weight:700;
+    margin:16px 0 8px 2px;
+  }
+
+  /* ---------- Settings ---------- */
+  .settings-group{
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .settings-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px 15px;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .settings-row:last-child{ border-bottom:none; }
+  .settings-row .label{
+    font-weight:700;
+  }
+  .settings-row .desc{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .settings-row .val{
+    color:var(--ink-soft);
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .swatch{
+    width:18px;height:18px;
+    border-radius:50%;
+    border:2px solid #fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.06);
+  }
+  .toggle{
+    width:38px;height:22px;
+    border-radius:12px;
+    background:var(--sun);
+    position:relative;
+  }
+  .toggle .knob{
+    width:18px;height:18px;
+    border-radius:50%;
+    background:#fff;
+    position:absolute;
+    top:2px; right:2px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  }
+  .toggle.off{ background:#E2D9CC; }
+  .toggle.off .knob{ left:2px; right:auto; }
+  .backup-banner{
+    background:var(--son-bg);
+    border-radius:16px;
+    padding:13px 14px;
+    margin-bottom:14px;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .backup-banner .ic{ font-size:18px; }
+  .backup-banner .txt{ font-size:11.5px; color:var(--son-dark); font-weight:600; line-height:1.4; }
+  .btn-outline{
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:11px;
+    text-align:center;
+    font-weight:700;
+    font-size:12.5px;
+    margin-bottom:9px;
+  }
+
+  /* ---------- Widget ---------- */
+  .widget-frame{
+    width:260px;
+    background:linear-gradient(160deg,#FFF9F0,#FBF1E2);
+    border-radius:24px;
+    padding:16px;
+    box-shadow:var(--shadow);
+    margin-bottom:10px;
+  }
+  .widget-title{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:var(--ink);
+  }
+  .widget-title .refresh{ font-size:11px; color:var(--ink-soft); }
+  .widget-item{
+    background:var(--paper);
+    border-radius:14px;
+    padding:9px 11px;
+    margin-bottom:7px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    border-left:4px solid var(--daughter);
+  }
+  .widget-item.son{ border-left-color:var(--son); }
+  .widget-item .w-time{ font-weight:800; font-size:11.5px; width:44px; flex-shrink:0; }
+  .widget-item .w-title{ font-size:11.5px; font-weight:600; }
+  .widget-item .w-sub{ font-size:9.5px; color:var(--ink-soft); }
+  .widget-small-label{
+    text-align:center;
+    font-size:11px;
+    color:var(--ink-soft);
+    font-weight:700;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Kids Schedule Tracker — Mockups</h1>
+<p class="page-sub">Soft &amp; playful style · Daughter = coral · Son = teal · v1 for review</p>
+
+<div class="gallery">
+
+  <!-- ============ SCREEN 1: HOME ============ -->
+  <div class="screen-block">
+    <div class="screen-label">1 · Home / Quick Glance</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"></div>
+        <div class="topbar">
+          <div class="header-row">
+            <div>
+              <div class="greeting">Hi there 👋</div>
+              <div class="sub">Here's what's coming up</div>
+            </div>
+            <div class="icon-btn">⚙️</div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <div class="chip all">All</div>
+          <div class="chip daughter"><span class="dot d"></span>Aanya</div>
+          <div class="chip son"><span class="dot s"></span>Kabir</div>
+        </div>
+        <div class="scroll">
+          <div class="section-label">Today</div>
+          <div class="card">
+            <div class="time-pill"><div class="t">9:30</div><div class="ampm">AM</div></div>
+            <div class="body">
+              <div class="title">Annual Day rehearsal</div>
+              <div class="meta">📍 School auditorium</div>
+              <span class="tag daughter">Aanya</span>
+              <div class="bell">🔔 2 reminders</div>
+            </div>
+          </div>
+          <div class="card son">
+            <div class="time-pill"><div class="t">4:00</div><div class="ampm">PM</div></div>
+            <div class="body">
+              <div class="title">Vaccination drop</div>
+              <div class="meta">📍 Pre-school clinic</div>
+              <span class="tag son">Kabir</span>
+              <div class="bell">🔔 1 reminder</div>
+            </div>
+          </div>
+          <div class="section-label">Tomorrow</div>
+          <div class="card">
+            <div class="time-pill"><div class="t">8:00</div><div class="ampm">AM</div></div>
+            <div class="body">
+              <div class="title">Fee payment due</div>
+              <div class="meta">💰 Term 2 fees</div>
+              <span class="tag daughter">Aanya</span>
+              <div class="bell">🔔 3 reminders</div>
+            </div>
+          </div>
+          <div class="section-label">This Week</div>
+          <div class="card son">
+            <div class="time-pill"><div class="t">11:00</div><div class="ampm">AM</div></div>
+            <div class="body">
+              <div class="title">Parent orientation</div>
+              <div class="meta">📍 Pre-school hall</div>
+              <span class="tag son">Kabir</span>
+              <div class="bell">🔔 1 reminder</div>
+            </div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+        <div class="navbar">
+          <div class="nav-item active"><div class="nav-icon">🏠</div>Home</div>
+          <div class="nav-item"><div class="nav-icon">📅</div>Calendar</div>
+          <div class="nav-item"><div class="nav-icon">⚙️</div>Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN 2: ADD/EDIT EVENT ============ -->
+  <div class="screen-block">
+    <div class="screen-label">2 · Add / Edit Event</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"></div>
+        <div class="topbar">
+          <div class="header-row">
+            <div class="icon-btn">←</div>
+            <div class="greeting" style="font-size:16px;">New Event</div>
+            <div style="width:34px;"></div>
+          </div>
+        </div>
+        <div class="scroll">
+          <div class="form-group">
+            <span class="form-label">Title</span>
+            <div class="input">Annual Day rehearsal</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Who's it for?</span>
+            <div class="kid-select">
+              <div class="kid-option selected daughter">
+                <div class="avatar daughter">A</div>
+                <div class="name">Aanya</div>
+              </div>
+              <div class="kid-option">
+                <div class="avatar son">K</div>
+                <div class="name">Kabir</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Date &amp; Time</span>
+            <div class="input">Tue, 24 Jun · 9:30 AM</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Category</span>
+            <div class="category-row">
+              <div class="category-pill active">School event</div>
+              <div class="category-pill">Exam</div>
+              <div class="category-pill">Fees</div>
+              <div class="category-pill">+ Custom</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Reminders</span>
+            <div class="reminder-row"><span>🔔 1 day before</span><span class="x">✕</span></div>
+            <div class="reminder-row"><span>🔔 2 hours before</span><span class="x">✕</span></div>
+            <div class="add-reminder-btn">+ Add another reminder</div>
+          </div>
+          <div class="save-btn">Save Event</div>
+        </div>
+        <div class="navbar" style="opacity:0;height:1px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN 3: CALENDAR ============ -->
+  <div class="screen-block">
+    <div class="screen-label">3 · Calendar View</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"></div>
+        <div class="topbar">
+          <div class="greeting" style="font-size:19px;">Calendar</div>
+        </div>
+        <div class="scroll">
+          <div class="cal-nav">
+            <div class="cal-arrow">‹</div>
+            <div class="month">June 2026</div>
+            <div class="cal-arrow">›</div>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-weekdays">
+              <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+            </div>
+            <div class="cal-days">
+              <div class="cal-day muted">31</div>
+              <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
+              <div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div>
+              <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div>
+              <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div>
+              <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div>
+              <div class="cal-day">17</div>
+              <div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div>
+              <div class="cal-day">21</div>
+              <div class="cal-day">22</div>
+              <div class="cal-day today">22<div class="dots"><span style="background:#fff"></span></div></div>
+              <div class="cal-day">23</div>
+              <div class="cal-day">24<div class="dots"><span style="background:var(--daughter)"></span></div></div>
+              <div class="cal-day">25<div class="dots"><span style="background:var(--daughter)"></span><span style="background:var(--son)"></span></div></div>
+              <div class="cal-day">26</div>
+              <div class="cal-day">27<div class="dots"><span style="background:var(--son)"></span></div></div>
+              <div class="cal-day">28</div>
+              <div class="cal-day">29</div><div class="cal-day">30</div>
+              <div class="cal-day muted">1</div><div class="cal-day muted">2</div>
+              <div class="cal-day muted">3</div><div class="cal-day muted">4</div>
+            </div>
+          </div>
+          <div class="day-detail-label">Tue, 24 June</div>
+          <div class="card">
+            <div class="time-pill"><div class="t">9:30</div><div class="ampm">AM</div></div>
+            <div class="body">
+              <div class="title">Annual Day rehearsal</div>
+              <span class="tag daughter">Aanya</span>
+            </div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+        <div class="navbar">
+          <div class="nav-item"><div class="nav-icon">🏠</div>Home</div>
+          <div class="nav-item active"><div class="nav-icon">📅</div>Calendar</div>
+          <div class="nav-item"><div class="nav-icon">⚙️</div>Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN 4: SETTINGS ============ -->
+  <div class="screen-block">
+    <div class="screen-label">4 · Settings</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"></div>
+        <div class="topbar">
+          <div class="greeting" style="font-size:19px;">Settings</div>
+        </div>
+        <div class="scroll">
+          <div class="backup-banner">
+            <div class="ic">☁️</div>
+            <div class="txt">Last backed up to Google Drive today at 6:42 AM. Your events are safe even if you reinstall the app.</div>
+          </div>
+
+          <div class="section-label">Children</div>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="avatar daughter">A</div>
+                <div class="label">Aanya</div>
+              </div>
+              <div class="val"><span class="swatch" style="background:var(--daughter)"></span>›</div>
+            </div>
+            <div class="settings-row">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="avatar son">K</div>
+                <div class="label">Kabir</div>
+              </div>
+              <div class="val"><span class="swatch" style="background:var(--son)"></span>›</div>
+            </div>
+            <div class="settings-row">
+              <div class="label">+ Add another child</div>
+            </div>
+          </div>
+
+          <div class="section-label">Backup &amp; Data</div>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div>
+                <div class="label">Auto backup</div>
+                <div class="desc">Syncs to Google Drive automatically</div>
+              </div>
+              <div class="toggle"><div class="knob"></div></div>
+            </div>
+            <div class="settings-row">
+              <div class="label">Export data (.json)</div>
+              <div class="val">⬇️</div>
+            </div>
+            <div class="settings-row">
+              <div class="label">Import data (.json)</div>
+              <div class="val">⬆️</div>
+            </div>
+          </div>
+
+          <div class="section-label">Notifications</div>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="label">Reminder notifications</div>
+              <div class="toggle"><div class="knob"></div></div>
+            </div>
+            <div class="settings-row">
+              <div class="label">Exact alarm permission</div>
+              <div class="val" style="color:var(--son-dark);font-weight:700;">Granted ✓</div>
+            </div>
+          </div>
+        </div>
+        <div class="navbar">
+          <div class="nav-item"><div class="nav-icon">🏠</div>Home</div>
+          <div class="nav-item"><div class="nav-icon">📅</div>Calendar</div>
+          <div class="nav-item active"><div class="nav-icon">⚙️</div>Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN 5: WIDGET ============ -->
+  <div class="screen-block">
+    <div class="screen-label">5 · Home Screen Widget</div>
+    <div class="phone" style="background:#0d3b3a; background-image:linear-gradient(160deg,#0d3b3a,#13524f);">
+      <div class="notch"></div>
+      <div class="screen" style="background:transparent;justify-content:center;align-items:center;gap:18px;">
+        <div class="status" style="position:absolute;top:0;width:100%;"></div>
+
+        <div style="width:100%;padding:0 16px;margin-top:34px;">
+          <div class="widget-frame">
+            <div class="widget-title">Upcoming <span class="refresh">↻ now</span></div>
+            <div class="widget-item">
+              <div class="w-time">9:30<br>AM</div>
+              <div>
+                <div class="w-title">Annual Day rehearsal</div>
+                <div class="w-sub">Aanya · Tue</div>
+              </div>
+            </div>
+            <div class="widget-item son">
+              <div class="w-time">4:00<br>PM</div>
+              <div>
+                <div class="w-title">Vaccination drop</div>
+                <div class="w-sub">Kabir · Today</div>
+              </div>
+            </div>
+            <div class="widget-item">
+              <div class="w-time">8:00<br>AM</div>
+              <div>
+                <div class="w-title">Fee payment due</div>
+                <div class="w-sub">Aanya · Wed</div>
+              </div>
+            </div>
+          </div>
+          <div class="widget-small-label">↑ Large widget (3 events)</div>
+        </div>
+
+        <div style="width:100%;padding:0 16px;">
+          <div class="widget-frame" style="width:148px;margin:0 auto;">
+            <div class="widget-title" style="font-size:11px;">Next up</div>
+            <div class="widget-item">
+              <div class="w-time" style="font-size:10px;">9:30<br>AM</div>
+              <div>
+                <div class="w-title" style="font-size:10px;">Rehearsal</div>
+                <div class="w-sub">Aanya</div>
+              </div>
+            </div>
+          </div>
+          <div class="widget-small-label">↑ Small widget (next event)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

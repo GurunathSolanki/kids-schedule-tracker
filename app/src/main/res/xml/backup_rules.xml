@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="kids_schedule.db"/>
+    <include domain="database" path="kids_schedule.db-shm"/>
+    <include domain="database" path="kids_schedule.db-wal"/>
+    <include domain="file" path="auto_backup.json"/>
+</full-backup-content>
